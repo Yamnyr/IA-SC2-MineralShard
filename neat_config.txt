@@ -1,0 +1,74 @@
+[NEAT]
+# Critères de fitness
+fitness_criterion     = max
+# Seuil de fitness augmenté pour de meilleures performances
+fitness_threshold     = 35.0
+# Population plus grande pour plus de diversité
+pop_size             = 75
+reset_on_extinction   = False
+
+[DefaultGenome]
+# Paramètres globaux du génome
+activation_default      = tanh
+activation_mutate_rate  = 0.1
+activation_options      = tanh sigmoid relu
+
+aggregation_default     = sum
+aggregation_mutate_rate = 0.05
+aggregation_options     = sum product mean
+
+bias_init_mean          = 0.0
+bias_init_stdev         = 1.0
+bias_max_value          = 30.0
+bias_min_value          = -30.0
+bias_mutate_power       = 0.5
+bias_mutate_rate        = 0.7
+bias_replace_rate       = 0.1
+
+compatibility_disjoint_coefficient = 1.0
+compatibility_weight_coefficient   = 0.5
+
+conn_add_prob           = 0.5
+conn_delete_prob        = 0.3
+
+node_add_prob           = 0.3
+node_delete_prob        = 0.2
+
+enabled_default         = True
+enabled_mutate_rate     = 0.01
+
+initial_connection      = partial_direct 0.7
+
+feed_forward           = true
+num_hidden              = 4
+num_inputs              = 9
+num_outputs             = 2
+
+response_init_mean      = 1.0
+response_init_stdev     = 0.2
+response_max_value      = 30.0
+response_min_value      = -30.0
+response_mutate_power   = 0.1
+response_mutate_rate    = 0.1
+response_replace_rate   = 0.05
+
+weight_init_mean        = 0.0
+weight_init_stdev       = 1.0
+weight_max_value        = 30
+weight_min_value        = -30
+weight_mutate_power     = 0.5
+weight_mutate_rate      = 0.9
+weight_replace_rate     = 0.2
+
+[DefaultSpeciesSet]
+# Plus de tolérance pour la diversité
+compatibility_threshold = 3.0
+
+[DefaultStagnation]
+species_fitness_func = mean
+max_stagnation      = 20
+species_elitism     = 3
+
+[DefaultReproduction]
+elitism            = 3
+survival_threshold = 0.3
